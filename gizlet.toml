@@ -1,0 +1,53 @@
+id = "cc.bitgame.retro"
+name = "比特游大全"
+version = "1.3.1"
+category = "game"
+subcategories = ["emulator"]
+description = "掌上多机种模拟器前端：内置 RetroArch、PPSSPP、FreeJ2ME、mupen64 等后端，覆盖 FC、SFC、MD、GBA、PS1、PSP、NDS、街机、PICO-8、J2ME 共 32 个机种。安装后首次启动自动在存储卡建立 bitgames 目录（每机种一个文件夹、内含 media 封面目录，另有统一 bios 目录），ROM 放进对应文件夹即可开玩。当前多数机种已可正常运行，PSP、NDS、N64 与部分竖屏 J2ME 仍在优化中。"
+color = "#3A2C4F"
+icon = "store/icon.png"
+cover = "store/cover.png"
+screenshots = ["store/01_home.png", "store/02_listfc.png", "store/03_listj2me.png"]
+publish = true
+
+[names]
+zh-CN = "比特游大全"
+en = "Bit Arcade"
+
+[descriptions]
+zh-CN = "掌上多机种模拟器前端，内置 RetroArch、PPSSPP、FreeJ2ME、mupen64 等后端，覆盖 FC、SFC、MD、GBA、PS1、PSP、NDS、街机、PICO-8、J2ME 共 32 个机种。安装后首次启动自动在存储卡建立 bitgames 目录，ROM 按机种放进去即可开玩，封面、存档、BIOS 各归各位。多数机种现已可正常运行，PSP、NDS、N64 与部分竖屏 J2ME 仍在优化。"
+en = "A multi-system emulator frontend for handhelds. Built-in RetroArch, PPSSPP, FreeJ2ME and mupen64 backends cover 32 systems including NES, SNES, Genesis, GBA, PS1, PSP, NDS, arcade, PICO-8 and J2ME. On first launch it builds a tidy bitgames folder tree on your SD card, so you just drop ROMs into the per-system folder and play. Most systems run fine today; PSP, NDS, N64 and some portrait J2ME titles are still being improved."
+
+[[packages]]
+target = "aarch64-unknown-linux-gnu"
+tier = "lite"
+entry = "bin/start"
+rootfs = "rootfs.sqfs"
+
+[[controls]]
+button = "dpad"
+action = "切换焦点 / 浏览游戏列表"
+[[controls]]
+button = "a"
+action = "启动游戏、确认"
+[[controls]]
+button = "b"
+action = "返回上一级"
+[[controls]]
+button = "x"
+action = "搜索相关操作"
+[[controls]]
+button = "y"
+action = "收藏 / 标记"
+[[controls]]
+button = "l"
+action = "上一机种"
+[[controls]]
+button = "r"
+action = "下一机种"
+[[controls]]
+button = "start"
+action = "打开菜单"
+[[controls]]
+button = "select"
+action = "切换机种页"
