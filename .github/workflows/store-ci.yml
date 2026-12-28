@@ -1,0 +1,56 @@
+name: Gizlet CI and Store Release
+
+# 本仓库不构建源码：前端与运行时已交叉编译好，作为二进制 .gzl 放在 GitHub Release 里。
+# 这里只把那个预构建包取出来，交给 gizlet 官方 store-channels 工作流做校验、发版与 Store OIDC 索引。
+# 触发：手动 workflow_dispatch，或推送 v* tag。
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+concurrency:
+  group: store-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  package:
+    name: Collect the prebuilt package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: gizlet/.github/.github/actions/version@latest
+      - name: Fetch the prebuilt .gzl from the latest GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p dist
+          tag=$(gh release view --repo "$GH_REPO" --json tagName --jq .tagName)
+          echo "Using release $tag"
+          gh release download "$tag" --repo "$GH_REPO" --pattern '*.gzl' --dir dist
+          ls -l dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gizlet-packages
+          path: dist/*.gzl
+          if-no-files-found: error
+          overwrite: true
+
+  release:
+    name: Publish to the Store
+    needs: package
+    if: >-
+      github.event_name == 'workflow_dispatch' && (github.ref_type == 'tag' || github.ref == 'refs/heads/main') ||
+      github.event_name == 'push'
+    permissions:
+      contents: write
+      id-token: write
+    uses: gizlet/.github/.github/workflows/store-channels.yml@latest
